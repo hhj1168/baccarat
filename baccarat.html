@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>百家乐 - Baccarat</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="background"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="game-header">
+            <div class="logo-container">
+                <div class="jinsha-logo">金莎</div>
+            </div>
+            <h1>🎰 百家乐 Baccarat</h1>
+            <div class="balance-display">
+                <span class="balance-label">余额:</span>
+                <span class="balance-amount" id="balance">$10,000</span>
+            </div>
+        </header>
+
+        <!-- Game Table -->
+        <div class="game-table">
+            <!-- Banker Area -->
+            <div class="card-area banker-area">
+                <div class="area-label">庄家 BANKER</div>
+                <div class="cards-container" id="bankerCards"></div>
+                <div class="points-display" id="bankerPoints">0</div>
+            </div>
+
+            <!-- Betting Areas -->
+            <div class="betting-container">
+                <div class="bet-spot banker-bet" data-bet-type="banker">
+                    <div class="bet-label">庄家<br>BANKER</div>
+                    <div class="bet-payout">1:0.95</div>
+                    <div class="bet-chips" id="bankerBetChips"></div>
+                    <div class="bet-amount" id="bankerBetAmount">$0</div>
+                </div>
+
+                <div class="bet-spot tie-bet" data-bet-type="tie">
+                    <div class="bet-label">和局<br>TIE</div>
+                    <div class="bet-payout">1:8</div>
+                    <div class="bet-chips" id="tieBetChips"></div>
+                    <div class="bet-amount" id="tieBetAmount">$0</div>
+                </div>
+
+                <div class="bet-spot player-bet" data-bet-type="player">
+                    <div class="bet-label">闲家<br>PLAYER</div>
+                    <div class="bet-payout">1:1</div>
+                    <div class="bet-chips" id="playerBetChips"></div>
+                    <div class="bet-amount" id="playerBetAmount">$0</div>
+                </div>
+            </div>
+
+            <!-- Player Area -->
+            <div class="card-area player-area">
+                <div class="area-label">闲家 PLAYER</div>
+                <div class="cards-container" id="playerCards"></div>
+                <div class="points-display" id="playerPoints">0</div>
+            </div>
+        </div>
+
+        <!-- Chip Selector -->
+        <div class="chip-selector">
+            <div class="chip" data-value="10">
+                <div class="chip-inner chip-10">$10</div>
+            </div>
+            <div class="chip" data-value="50">
+                <div class="chip-inner chip-50">$50</div>
+            </div>
+            <div class="chip selected" data-value="100">
+                <div class="chip-inner chip-100">$100</div>
+            </div>
+            <div class="chip" data-value="500">
+                <div class="chip-inner chip-500">$500</div>
+            </div>
+            <div class="chip" data-value="1000">
+                <div class="chip-inner chip-1000">$1000</div>
+            </div>
+            <div class="chip chip-allin" data-value="allin">
+                <div class="chip-inner chip-allin-inner">
+                    <span class="allin-text">ALL IN</span>
+                    <span class="allin-subtext">全押</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Control Buttons -->
+        <div class="controls">
+            <button class="btn btn-secondary" id="clearBtn">清除 Clear</button>
+            <button class="btn btn-primary" id="dealBtn">发牌 Deal</button>
+            <button class="btn btn-restart" id="restartBtn">重新开始 Restart</button>
+        </div>
+
+        <!-- Game History (Bead Road) -->
+        <div class="history-panel">
+            <div class="history-header">珠盘路 History</div>
+            <div class="bead-road" id="beadRoad"></div>
+        </div>
+
+        <!-- Result Message -->
+        <div class="result-message" id="resultMessage"></div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+
+</html>
